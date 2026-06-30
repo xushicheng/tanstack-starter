@@ -1,0 +1,68 @@
+@import "./harmony-os.css";
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
+
+/* 让所有间距工具的数字直接等于 px：w-2 => 2px, p-10 => 10px, gap-4 => 4px */
+@theme {
+    --spacing: 1px;
+}
+
+/* text-<整数> => font-size: <整数>px（不影响 text-sm / text-red-500 / text-center 等内置类） */
+@utility text-* {
+    font-size: calc(--value(integer) * 1px);
+}
+
+/* font-<整数> => font-weight: <整数>（如 font-500 => font-weight:500，不影响 font-bold / font-sans） */
+@utility font-* {
+    font-weight: --value(integer);
+}
+
+/* rd-<整数> => border-radius: <整数>px */
+@utility rd-* {
+    border-radius: calc(--value(integer) * var(--spacing));
+}
+
+/* 快捷工具 */
+@utility center {
+    @apply flex items-center justify-center;
+}
+
+@utility absolute-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    min-height: 100%;
+}
+
+body {
+    @apply m-0 flex flex-col;
+    font-family: "PingFang SC", HarmonyOS, "Helvetica Neue", "Microsoft YaHei", sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 14px;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* chrome 浏览器消除聚焦伪类的外边线 */
+/* :focus:not(:focus-visible) {
+    outline: 0;
+} */
