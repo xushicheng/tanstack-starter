@@ -1,4 +1,4 @@
-# One Map Template
+# TanStack Starter
 
 基于 TanStack Start 的地图应用脚手架模板。开箱即用地集成了一套现代前端技术栈与"一张图"场景常用的地图 / 请求 / 状态 / 样式能力，适合作为一张图类公众端项目的起点。
 

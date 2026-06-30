@@ -1,5 +1,5 @@
 {
-  "name": "one-map-template",
+  "name": "tanstack-starter",
   "private": true,
   "type": "module",
   "imports": {
